@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eduNova — Same Score, Different Needs</title>
+<meta name="description" content="Interactive demo: two fictional pupils score 6/10 for different reasons. AI drafts, teachers decide.">
+<style>
+:root{--ink:#10243e;--muted:#5b6b82;--teal:#0e7c86;--yellow:#f5c542;--bg:#f4f8fb;--card:#fff;--line:#dbe6f0;--bad:#c0392b;--good:#177245}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 48px}
+header{text-align:center;padding:18px 0 8px}
+.badge{display:inline-block;background:var(--yellow);padding:5px 12px;border-radius:999px;font-weight:700;font-size:13px}
+h1{font-size:clamp(30px,6vw,52px);margin:14px 0 8px;line-height:1.05}
+.sub{color:var(--muted);font-size:18px;max-width:680px;margin:0 auto}
+.notice{background:#fff8dd;border:1px solid #eed88a;border-radius:12px;padding:12px 16px;margin:22px 0;font-size:14px}
+.toggle{display:flex;gap:8px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:999px;border:2px solid var(--teal);background:#fff;color:var(--teal);padding:10px 18px;font-weight:700}
+button.on{background:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;text-align:left;width:100%;color:var(--ink)}
+.card.sel{border-color:var(--teal);box-shadow:0 8px 24px rgba(14,124,134,.16)}
+.score{font-size:54px;font-weight:800;line-height:1}
+.score small{font-size:20px;color:var(--muted)}
+.name{font-size:24px;font-weight:800;margin:6px 0}
+.tag{display:inline-block;background:#e6f4f5;color:var(--teal);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:16px}
+.panel h2{margin-top:0}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:10px 16px}
+@media(max-width:600px){.kv{grid-template-columns:1fr}}
+.kv dt{font-weight:800;color:var(--muted)}.kv dd{margin:0}
+.strike{text-decoration:line-through;color:var(--bad)}
+.changed{background:#fff3cd;border-radius:6px;padding:1px 6px;font-weight:700}
+.next{background:#eaf7ee;border-left:5px solid var(--good);padding:14px 16px;border-radius:10px}
+.quiz{margin-top:28px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;border-color:var(--line);color:var(--ink);border-radius:12px;font-weight:600}
+.opt.right{border-color:var(--good);background:#eaf7ee}
+.opt.wrong{border-color:var(--bad);background:#fdecea}
+.feedback{min-height:28px;font-weight:700;margin-top:10px}
+footer{text-align:center;color:var(--muted);margin-top:34px;font-size:14px}
+a{color:var(--teal);font-weight:700}
+.flow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0;color:var(--muted);font-weight:700}
+.flow span{background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="badge">ConstructEd 2026 · Interactive demo</span>
+<h1>Same Score,<br>Different Needs</h1>
+<p class="sub">Two pupils. Both 6/10. Completely different teaching needed next.<br><strong>AI drafts. Teachers decide.</strong></p>
+<div class="flow"><span>Pupil submits</span>→<span>AI drafts mark + reason</span>→<span>Teacher reviews</span>→<span>Targeted follow-up</span></div>
+</header>
+
+<div class="notice"><strong>Demo data:</strong> Alex and Bella are fictional pupils. Their marking was prepared for this demo — it is not live AI output. No classroom evaluation has been carried out yet.</div>
+
+<div class="toggle" role="group" aria-label="View mode">
+<button id="btnAI" onclick="setMode('ai')">AI draft</button>
+<button id="btnTeacher" class="on" onclick="setMode('teacher')">After teacher review</button>
+</div>
+
+<div class="grid">
+<button class="card sel" id="card-alex" onclick="selectPupil('alex')">
+<div class="score" id="score-alex">6<small>/10</small></div>
+<div class="name">Alex</div><span class="tag">Right answer, wrong evidence</span>
+<p>Chose the right ferry time — but cited the ticket-collection line.</p>
+</button>
+<button class="card" id="card-bella" onclick="selectPupil('bella')">
+<div class="score" id="score-bella">6<small>/10</small></div>
+<div class="name">Bella</div><span class="tag">Wrong person, wrong purpose</span>
+<p>Named the ticket teacher, and wrote about the trip instead of what to remember.</p>
+</button>
+</div>
+
+<section class="panel" id="detail" aria-live="polite"></section>
+
+<section class="panel quiz">
+<h2>Try it: right answer, wrong evidence</h2>
+<p><strong>Question:</strong> When does the ferry leave? &nbsp;<strong>Pupil:</strong> “9:40.”</p>
+<p>Which line actually supports that answer?</p>
+<button class="opt" onclick="answer(this,false)">“Ticket collection ends at 9:25.”</button>
+<button class="opt" onclick="answer(this,true)">“The ferry leaves at 9:40.”</button>
+<button class="opt" onclick="answer(this,false)">“Return the reply slip by Friday.”</button>
+<p class="feedback" id="feedback"></p>
+<p style="color:var(--muted)">A mark records the correct time. It does not record that the pupil may have guessed, or matched the nearest number. eduNova keeps the <em>reason</em> behind each item, so the teacher can choose what to ask next.</p>
+</section>
+
+<footer>
+<p><a href="https://devpost.com/software/edunova-same-score-different-needs">Devpost project</a> · <a href="https://youtu.be/oVnzm7lCe2o">Demo video (YouTube)</a></p>
+<p>eduNova · Fictional pupils and demo data · Music in video: “Forget Me Not” by Kistol (CC0)</p>
+</footer>
+</div>
+<script>
+const data={
+alex:{name:"Alex",ai:6,teacher:6,
+ errors:"Chose the right ferry time but cited the ticket-collection line; gave the trip date instead of the reply-slip deadline.",
+ decision:"Teacher accepts the AI draft.",
+ next:"New notice with competing times; underline the word that matches the question (“leaves”, “return by”)."},
+bella:{name:"Bella",ai:5,teacher:6,
+ errors:"Named the ticket teacher instead of the teacher in charge; wrote about the trip instead of telling a friend what to remember.",
+ decision:'Teacher changes Q6: “13/1” is an accepted form of the date. <span class="changed">Teacher changed</span> — AI judgment <span class="strike">wrong</span> struck through.',
+ next:"Match situations to three named adults; rewrite the message with a frame: “Remember to … Don’t forget to …”"}
+};
+let mode="teacher",current="alex";
+function render(){
+ const d=data[current],score=mode==="ai"?d.ai:d.teacher;
+ document.getElementById("score-alex").innerHTML=(mode==="ai"?data.alex.ai:data.alex.teacher)+"<small>/10</small>";
+ document.getElementById("score-bella").innerHTML=(mode==="ai"?data.bella.ai:data.bella.teacher)+"<small>/10</small>";
+ document.getElementById("btnAI").classList.toggle("on",mode==="ai");
+ document.getElementById("btnTeacher").classList.toggle("on",mode==="teacher");
+ document.getElementById("card-alex").classList.toggle("sel",current==="alex");
+ document.getElementById("card-bella").classList.toggle("sel",current==="bella");
+ const headline=current==="bella"&&mode==="teacher"?"AI draft 5/10 → After teacher review 6/10":d.name+": "+score+"/10"+(mode==="ai"?" (AI draft)":" (teacher confirmed)");
+ document.getElementById("detail").innerHTML=
+  "<h2>"+headline+"</h2><dl class='kv'>"+
+  "<dt>Main errors</dt><dd>"+d.errors+"</dd>"+
+  "<dt>Teacher decision</dt><dd>"+(mode==="ai"?"Not reviewed yet — this is only the AI draft. Switch to “After teacher review”.":d.decision)+"</dd></dl>"+
+  "<p class='next'><strong>Next step for "+d.name+":</strong> "+d.next+"</p>"+
+  "<p style='color:var(--muted)'>Same total, different next step. The teacher stays in control of the final mark.</p>";
+}
+function setMode(m){mode=m;render()}
+function selectPupil(p){current=p;render()}
+function answer(btn,ok){
+ document.querySelectorAll(".opt").forEach(b=>b.classList.remove("right","wrong"));
+ btn.classList.add(ok?"right":"wrong");
+ document.getElementById("feedback").textContent=ok?
+  "✓ Correct evidence. That is the clue a teacher needs — not just the total.":
+  "✗ That line does not support 9:40. The answer was right, the evidence was wrong — exactly what a total hides.";
+}
+render();
+</script>
+</body>
+</html>
