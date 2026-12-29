@@ -1,134 +1,176 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>eduNova — Same Score, Different Needs</title>
-<meta name="description" content="Interactive demo: two fictional pupils score 6/10 for different reasons. AI drafts, teachers decide.">
+<meta name="description" content="Interactive demo: marking review, follow-up, Knowledge Star Map and Maths Kingdom. Fictional pupils.">
 <style>
-:root{--ink:#10243e;--muted:#5b6b82;--teal:#0e7c86;--yellow:#f5c542;--bg:#f4f8fb;--card:#fff;--line:#dbe6f0;--bad:#c0392b;--good:#177245}
+:root{--ink:#10243e;--muted:#5b6b82;--teal:#0e7c86;--yellow:#f5c542;--bg:#f4f8fb;--card:#fff;--line:#dbe6f0;--bad:#c0392b;--good:#177245;--orange:#e67e22}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:980px;margin:0 auto;padding:28px 18px 48px}
-header{text-align:center;padding:18px 0 8px}
+.wrap{max-width:1020px;margin:0 auto;padding:24px 16px 48px}header{text-align:center}
 .badge{display:inline-block;background:var(--yellow);padding:5px 12px;border-radius:999px;font-weight:700;font-size:13px}
-h1{font-size:clamp(30px,6vw,52px);margin:14px 0 8px;line-height:1.05}
-.sub{color:var(--muted);font-size:18px;max-width:680px;margin:0 auto}
-.notice{background:#fff8dd;border:1px solid #eed88a;border-radius:12px;padding:12px 16px;margin:22px 0;font-size:14px}
-.toggle{display:flex;gap:8px;justify-content:center;margin:18px 0;flex-wrap:wrap}
-button{font:inherit;cursor:pointer;border-radius:999px;border:2px solid var(--teal);background:#fff;color:var(--teal);padding:10px 18px;font-weight:700}
-button.on{background:var(--teal);color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;text-align:left;width:100%;color:var(--ink)}
+h1{font-size:clamp(30px,6vw,52px);margin:12px 0 6px;line-height:1.05}.sub{color:var(--muted);font-size:18px}
+.notice{background:#fff8dd;border:1px solid #eed88a;border-radius:12px;padding:12px 16px;margin:18px 0;font-size:14px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0;color:var(--muted);font-weight:700}.flow span{background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+button{font:inherit;cursor:pointer;border-radius:999px;border:2px solid var(--teal);background:#fff;color:var(--teal);padding:9px 16px;font-weight:700}
+button.on,button.primary{background:var(--teal);color:#fff}button:disabled{opacity:.45;cursor:default}
+.toggle{display:flex;gap:8px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px;text-align:left;width:100%;color:var(--ink)}
 .card.sel{border-color:var(--teal);box-shadow:0 8px 24px rgba(14,124,134,.16)}
-.score{font-size:54px;font-weight:800;line-height:1}
-.score small{font-size:20px;color:var(--muted)}
-.name{font-size:24px;font-weight:800;margin:6px 0}
+.score{font-size:50px;font-weight:800}.score small{font-size:19px;color:var(--muted)}.name{font-size:23px;font-weight:800}
 .tag{display:inline-block;background:#e6f4f5;color:var(--teal);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:16px}
-.panel h2{margin-top:0}
-.kv{display:grid;grid-template-columns:150px 1fr;gap:10px 16px}
-@media(max-width:600px){.kv{grid-template-columns:1fr}}
-.kv dt{font-weight:800;color:var(--muted)}.kv dd{margin:0}
-.strike{text-decoration:line-through;color:var(--bad)}
-.changed{background:#fff3cd;border-radius:6px;padding:1px 6px;font-weight:700}
-.next{background:#eaf7ee;border-left:5px solid var(--good);padding:14px 16px;border-radius:10px}
-.quiz{margin-top:28px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}.panel h2{margin:0 0 8px}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}.item.missed{border-left:6px solid var(--orange)}.item.ok{border-left:6px solid var(--good)}
+.item h3{margin:0 0 8px;font-size:16px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.cols{grid-template-columns:1fr}}
+.box{background:#f7fafc;border-radius:10px;padding:10px}.box b{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.verdict{font-weight:800}.verdict.y{color:var(--good)}.verdict.n{color:var(--bad)}
+.strike{text-decoration:line-through;color:var(--bad)}.changed{background:#fff3cd;border-radius:6px;padding:1px 7px;font-weight:800;font-size:13px}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.actions button{padding:6px 14px}
+.totalbar{position:sticky;bottom:10px;background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:800;z-index:5}
 .opt{display:block;width:100%;text-align:left;margin:8px 0;border-color:var(--line);color:var(--ink);border-radius:12px;font-weight:600}
-.opt.right{border-color:var(--good);background:#eaf7ee}
-.opt.wrong{border-color:var(--bad);background:#fdecea}
-.feedback{min-height:28px;font-weight:700;margin-top:10px}
-footer{text-align:center;color:var(--muted);margin-top:34px;font-size:14px}
-a{color:var(--teal);font-weight:700}
-.flow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0;color:var(--muted);font-weight:700}
-.flow span{background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:999px}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-<span class="badge">ConstructEd 2026 · Interactive demo</span>
-<h1>Same Score,<br>Different Needs</h1>
+.opt.right{border-color:var(--good);background:#eaf7ee}.opt.wrong{border-color:var(--bad);background:#fdecea}
+.next{background:#eaf7ee;border-left:5px solid var(--good);padding:14px 16px;border-radius:10px}
+.alert{background:#fdecea;border-left:5px solid var(--bad);padding:14px 16px;border-radius:10px;font-weight:700}
+.stars{position:relative;height:300px;background:radial-gradient(circle at 30% 20%,#1d3a5f,#0b1c33 70%);border-radius:16px;overflow:hidden}
+.star{position:absolute;transform:translate(-50%,-50%);border:none;background:none;color:#fff;text-align:center;padding:4px}
+.star i{display:block;margin:0 auto;border-radius:50%;background:#ffe9a8;box-shadow:0 0 18px 6px rgba(245,197,66,.75)}
+.star.weak i{background:#ffb26b;box-shadow:0 0 20px 8px rgba(230,126,34,.9)}
+.star small{display:block;font-size:11px;margin-top:4px;max-width:110px}
+.progress{height:16px;background:var(--line);border-radius:999px;overflow:hidden}.progress div{height:100%;background:var(--teal);transition:width .4s}
+.gear{display:inline-block;font-size:54px;transition:transform .6s}.mia{font-size:54px}
+footer{text-align:center;color:var(--muted);margin-top:32px;font-size:14px}a{color:var(--teal);font-weight:700}
+.feedback{min-height:26px;font-weight:700}
+</style></head><body><div class="wrap">
+<header><span class="badge">ConstructEd 2026 · Interactive demo — play with everything</span>
+<h1>Same Score, Different Needs</h1>
 <p class="sub">Two pupils. Both 6/10. Completely different teaching needed next.<br><strong>AI drafts. Teachers decide.</strong></p>
-<div class="flow"><span>Pupil submits</span>→<span>AI drafts mark + reason</span>→<span>Teacher reviews</span>→<span>Targeted follow-up</span></div>
-</header>
+<div class="flow"><span>1 Pupil submits</span>→<span>2 AI drafts mark + reason</span>→<span>3 Teacher reviews</span>→<span>4 Targeted follow-up</span></div></header>
+<div class="notice"><strong>Demo data:</strong> Alex and Bella are fictional pupils. Marking was prepared for this demo — not live AI output. No classroom evaluation has been carried out yet.</div>
 
-<div class="notice"><strong>Demo data:</strong> Alex and Bella are fictional pupils. Their marking was prepared for this demo — it is not live AI output. No classroom evaluation has been carried out yet.</div>
-
-<div class="toggle" role="group" aria-label="View mode">
-<button id="btnAI" onclick="setMode('ai')">AI draft</button>
-<button id="btnTeacher" class="on" onclick="setMode('teacher')">After teacher review</button>
-</div>
-
+<div class="toggle"><button id="btnAI" onclick="setMode('ai')">AI draft view</button><button id="btnTeacher" class="on" onclick="setMode('teacher')">Teacher review — you decide</button></div>
 <div class="grid">
-<button class="card sel" id="card-alex" onclick="selectPupil('alex')">
-<div class="score" id="score-alex">6<small>/10</small></div>
-<div class="name">Alex</div><span class="tag">Right answer, wrong evidence</span>
-<p>Chose the right ferry time — but cited the ticket-collection line.</p>
-</button>
-<button class="card" id="card-bella" onclick="selectPupil('bella')">
-<div class="score" id="score-bella">6<small>/10</small></div>
-<div class="name">Bella</div><span class="tag">Wrong person, wrong purpose</span>
-<p>Named the ticket teacher, and wrote about the trip instead of what to remember.</p>
-</button>
+<button class="card sel" id="card-alex" onclick="selectPupil('alex')"><div class="score" id="score-alex"></div><div class="name">Alex</div><span class="tag">Right answer, wrong evidence</span><p>Right ferry time, wrong supporting line.</p></button>
+<button class="card" id="card-bella" onclick="selectPupil('bella')"><div class="score" id="score-bella"></div><div class="name">Bella</div><span class="tag">Wrong person, wrong purpose</span><p>Ticket teacher named; message misses its purpose.</p></button>
 </div>
 
-<section class="panel" id="detail" aria-live="polite"></section>
+<section class="panel"><h2>1 · Marking review panel — <span id="panelName"></span></h2>
+<p style="color:var(--muted)">Harbour Science Day task, 6 items, 10 marks. For each item: pupil answer vs expected, AI draft judgment + reason. <strong>You are the teacher:</strong> Keep or Change each judgment and watch the total update live.</p>
+<div id="items"></div>
+<div class="totalbar"><span id="totalText"></span><span id="changedText"></span></div>
+<p><button onclick="resetReview()">Reset review</button> <button class="primary" onclick="generateFollowup()">Generate targeted follow-up →</button></p>
+<div id="followup"></div></section>
 
-<section class="panel quiz">
-<h2>Try it: right answer, wrong evidence</h2>
-<p><strong>Question:</strong> When does the ferry leave? &nbsp;<strong>Pupil:</strong> “9:40.”</p>
-<p>Which line actually supports that answer?</p>
-<button class="opt" onclick="answer(this,false)">“Ticket collection ends at 9:25.”</button>
-<button class="opt" onclick="answer(this,true)">“The ferry leaves at 9:40.”</button>
-<button class="opt" onclick="answer(this,false)">“Return the reply slip by Friday.”</button>
-<p class="feedback" id="feedback"></p>
-<p style="color:var(--muted)">A mark records the correct time. It does not record that the pupil may have guessed, or matched the nearest number. eduNova keeps the <em>reason</em> behind each item, so the teacher can choose what to ask next.</p>
-</section>
+<section class="panel"><h2>2 · Try it: right answer, wrong evidence</h2>
+<p><strong>Question:</strong> When does the ferry leave? <strong>Pupil:</strong> “9:40.” Which line supports it?</p>
+<button class="opt" onclick="ferry(this,false)">“Ticket collection ends at 9:25.”</button>
+<button class="opt" onclick="ferry(this,true)">“The ferry leaves at 9:40.”</button>
+<button class="opt" onclick="ferry(this,false)">“Return the reply slip by Friday.”</button>
+<p class="feedback" id="ferryFb"></p></section>
 
-<footer>
-<p><a href="https://devpost.com/software/edunova-same-score-different-needs">Devpost project</a> · <a href="https://youtu.be/oVnzm7lCe2o">Demo video (YouTube)</a></p>
-<p>eduNova · Fictional pupils and demo data · Music in video: “Forget Me Not” by Kistol (CC0)</p>
-</footer>
+<section class="panel"><h2>3 · Knowledge Star Map — tap a star</h2>
+<p style="color:var(--muted)">Each star is a knowledge point; brightness = class performance. Orange planets below 60% are highlighted “teach this again” (max 3).</p>
+<div class="stars" id="stars"></div><p class="feedback" id="starFb">Tap a star to see class performance.</p></section>
+
+<section class="panel"><h2>4 · Maths Kingdom — wake Miaomiao</h2>
+<p>Fixed practice questions, not scored. Each correct answer turns a gear. <span class="gear" id="gear">⚙️</span> <span class="mia" id="mia">😴</span></p>
+<div class="progress"><div id="mkBar" style="width:0%"></div></div>
+<p id="mkQ" style="font-size:20px;font-weight:800"></p><div id="mkOpts"></div><p class="feedback" id="mkFb"></p>
+<button onclick="resetMK()">Restart Maths Kingdom</button></section>
+
+<footer><p><a href="https://devpost.com/software/edunova-same-score-different-needs">Devpost project</a> · <a href="https://youtu.be/oVnzm7lCe2o">Demo video</a></p>
+<p>eduNova · Fictional pupils and demo data · Music in video: “Forget Me Not” by Kistol (CC0)</p></footer>
 </div>
 <script>
-const data={
-alex:{name:"Alex",ai:6,teacher:6,
- errors:"Chose the right ferry time but cited the ticket-collection line; gave the trip date instead of the reply-slip deadline.",
- decision:"Teacher accepts the AI draft.",
- next:"New notice with competing times; underline the word that matches the question (“leaves”, “return by”)."},
-bella:{name:"Bella",ai:5,teacher:6,
- errors:"Named the ticket teacher instead of the teacher in charge; wrote about the trip instead of telling a friend what to remember.",
- decision:'Teacher changes Q6: “13/1” is an accepted form of the date. <span class="changed">Teacher changed</span> — AI judgment <span class="strike">wrong</span> struck through.',
- next:"Match situations to three named adults; rewrite the message with a frame: “Remember to … Don’t forget to …”"}
-};
-let mode="teacher",current="alex";
+const ITEMS={
+alex:[
+{q:"Q1 · Ferry time (2)",pupil:"9:40 — “ticket collection ends 9:25”",exp:"9:40, evidence: ferry leaves 9:40",ai:1,max:2,reason:"Time correct, evidence line wrong."},
+{q:"Q2 · Meeting point (2)",pupil:"School hall",exp:"School hall",ai:2,max:2,reason:"Correct place and detail."},
+{q:"Q3 · Reply-slip deadline (2)",pupil:"13 January (trip date)",exp:"Friday 9 January",ai:0,max:2,reason:"Gave trip date, not deadline."},
+{q:"Q4 · Teacher in charge (1)",pupil:"Ms Lau",exp:"Ms Lau",ai:1,max:1,reason:"Correct person."},
+{q:"Q5 · What to bring (1)",pupil:"Water bottle",exp:"Water bottle / hat",ai:1,max:1,reason:"Accepted item."},
+{q:"Q6 · Message to friend (2)",pupil:"“Remember your hat. Don’t forget lunch.”",exp:"Two reminders to a friend",ai:1,max:2,reason:"Purpose met, one reminder vague."}],
+bella:[
+{q:"Q1 · Ferry time (2)",pupil:"9:40 — “ferry leaves 9:40”",exp:"9:40 with evidence",ai:2,max:2,reason:"Answer and evidence correct."},
+{q:"Q2 · Meeting point (2)",pupil:"School hall at 8:15",exp:"School hall",ai:2,max:2,reason:"Correct, extra detail fine."},
+{q:"Q3 · Reply-slip deadline (2)",pupil:"Friday 9 January",exp:"Friday 9 January",ai:2,max:2,reason:"Correct deadline."},
+{q:"Q4 · Teacher in charge (1)",pupil:"Mr Ho (ticket teacher)",exp:"Ms Lau",ai:0,max:1,reason:"Named ticket teacher instead."},
+{q:"Q5 · What to bring (1)",pupil:"Camera",exp:"Water bottle / hat",ai:0,max:1,reason:"Not a listed item."},
+{q:"Q6 · Message to friend (2)",pupil:"“The trip is on 13/1, it will be fun.”",exp:"Reminders; date 13 January",ai:0,max:2,reason:"AI rejected “13/1” and purpose unclear."}]};
+// Bella AI total 5? 2+2+2+0+0+0=6 -> adjust Q6 max2 ai0, teacher change +1 => use ai scores summing 5: set Q2 ai=1
+ITEMS.bella[1].ai=1;ITEMS.bella[1].reason="Place correct; AI unsure about extra time detail.";
+const FOLLOW={
+alex:{task:"New notice with competing times. Underline the word matching the question (“leaves”, “return by”), then answer with evidence.",
+ q:"Notice: “Boats leave at 10:10. Ticket desk closes 9:50.” When does the boat leave, and which words prove it?",
+ opts:[["10:10 — “leave at 10:10”",true],["9:50 — “closes 9:50”",false],["10:10 — “ticket desk”",false]]},
+bella:{task:"Match situations to three named adults, then rewrite the message: “Remember to … Don’t forget to …”",
+ q:"Who do you ask about a lost ticket? Ms Lau = teacher in charge, Mr Ho = tickets, Nurse May = first aid.",
+ opts:[["Mr Ho — tickets",true],["Ms Lau — in charge",false],["Nurse May — first aid",false]]}};
+let mode="teacher",current="alex",decisions={alex:{},bella:{}},attempts=0,followDone=false;
+function aiTotal(p){return ITEMS[p].reduce((s,i)=>s+i.ai,0)}
+function finalTotal(p){return ITEMS[p].reduce((s,i,idx)=>s+(decisions[p][idx]!==undefined?decisions[p][idx]:i.ai),0)}
+function score(p){return mode==="ai"?aiTotal(p):finalTotal(p)}
 function render(){
- const d=data[current],score=mode==="ai"?d.ai:d.teacher;
- document.getElementById("score-alex").innerHTML=(mode==="ai"?data.alex.ai:data.alex.teacher)+"<small>/10</small>";
- document.getElementById("score-bella").innerHTML=(mode==="ai"?data.bella.ai:data.bella.teacher)+"<small>/10</small>";
  document.getElementById("btnAI").classList.toggle("on",mode==="ai");
  document.getElementById("btnTeacher").classList.toggle("on",mode==="teacher");
- document.getElementById("card-alex").classList.toggle("sel",current==="alex");
- document.getElementById("card-bella").classList.toggle("sel",current==="bella");
- const headline=current==="bella"&&mode==="teacher"?"AI draft 5/10 → After teacher review 6/10":d.name+": "+score+"/10"+(mode==="ai"?" (AI draft)":" (teacher confirmed)");
- document.getElementById("detail").innerHTML=
-  "<h2>"+headline+"</h2><dl class='kv'>"+
-  "<dt>Main errors</dt><dd>"+d.errors+"</dd>"+
-  "<dt>Teacher decision</dt><dd>"+(mode==="ai"?"Not reviewed yet — this is only the AI draft. Switch to “After teacher review”.":d.decision)+"</dd></dl>"+
-  "<p class='next'><strong>Next step for "+d.name+":</strong> "+d.next+"</p>"+
-  "<p style='color:var(--muted)'>Same total, different next step. The teacher stays in control of the final mark.</p>";
+ ["alex","bella"].forEach(p=>{
+  document.getElementById("score-"+p).innerHTML=score(p)+"<small>/10</small>";
+  document.getElementById("card-"+p).classList.toggle("sel",current===p);});
+ document.getElementById("panelName").textContent=current==="alex"?"Alex":"Bella";
+ document.getElementById("items").innerHTML=ITEMS[current].map((it,idx)=>{
+  const dec=decisions[current][idx],changed=dec!==undefined&&dec!==it.ai;
+  const shown=mode==="ai"?it.ai:(dec!==undefined?dec:it.ai);
+  const missed=shown<it.max;
+  return `<div class="item ${missed?"missed":"ok"}"><h3>${it.q} — ${shown}/${it.max} ${changed?'<span class="changed">Teacher changed</span>':""}</h3>
+  <div class="cols"><div class="box"><b>Pupil answer</b><br>${it.pupil}</div><div class="box"><b>Expected</b><br>${it.exp}</div></div>
+  <p>AI draft: <span class="verdict ${it.ai===it.max?"y":"n"} ${changed?"strike":""}">${it.ai}/${it.max}</span> — ${it.reason}
+  ${changed?` Teacher decision: <strong>${dec}/${it.max}</strong>.`:""}</p>
+  ${mode==="teacher"?`<div class="actions"><button onclick="decide(${idx},${it.ai})">Keep AI (${it.ai})</button>
+  ${it.ai<it.max?`<button onclick="decide(${idx},${it.ai+1})">Change +1 → ${it.ai+1}</button>`:""}
+  ${it.ai>0?`<button onclick="decide(${idx},${it.ai-1})">Change −1 → ${it.ai-1}</button>`:""}</div>`:"<p style='color:var(--muted)'>Switch to Teacher review to Keep / Change.</p>"}
+  </div>`}).join("");
+ const changedCount=Object.keys(decisions[current]).filter(k=>decisions[current][k]!==ITEMS[current][k].ai).length;
+ document.getElementById("totalText").textContent=(current==="alex"?"Alex":"Bella")+": AI draft "+aiTotal(current)+"/10 → After teacher review "+finalTotal(current)+"/10";
+ document.getElementById("changedText").textContent=changedCount?changedCount+" item(s) teacher-changed":"No changes yet — try Bella Q6";
 }
 function setMode(m){mode=m;render()}
-function selectPupil(p){current=p;render()}
-function answer(btn,ok){
- document.querySelectorAll(".opt").forEach(b=>b.classList.remove("right","wrong"));
- btn.classList.add(ok?"right":"wrong");
- document.getElementById("feedback").textContent=ok?
-  "✓ Correct evidence. That is the clue a teacher needs — not just the total.":
-  "✗ That line does not support 9:40. The answer was right, the evidence was wrong — exactly what a total hides.";
+function selectPupil(p){current=p;attempts=0;followDone=false;document.getElementById("followup").innerHTML="";render()}
+function decide(idx,val){decisions[current][idx]=val;render()}
+function resetReview(){decisions[current]={};render()}
+function generateFollowup(){
+ const f=FOLLOW[current],missed=ITEMS[current].filter((it,idx)=>((decisions[current][idx]!==undefined?decisions[current][idx]:it.ai)<it.max)).length;
+ attempts=0;followDone=false;
+ document.getElementById("followup").innerHTML=`<div class="next"><strong>Targeted follow-up for ${current==="alex"?"Alex":"Bella"}</strong> (from ${missed} missed item(s), reasons carried forward — not just the total):<p>${f.task}</p>
+ <p><strong>Simulate pupil attempt:</strong> ${f.q}</p>
+ ${f.opts.map(o=>`<button class="opt" onclick="attempt(this,${o[1]})">${o[0]}</button>`).join("")}
+ <p class="feedback" id="attemptFb">Attempts used: 0 / 3</p></div>`;
+ document.getElementById("followup").scrollIntoView({behavior:"smooth",block:"center"});
 }
-render();
-</script>
-</body>
-</html>
+function attempt(btn,ok){
+ if(followDone)return;attempts++;
+ btn.classList.add(ok?"right":"wrong");
+ const fb=document.getElementById("attemptFb");
+ if(ok){followDone=true;fb.textContent="✓ Reached threshold in "+attempts+" attempt(s). Follow-up complete — teacher sees the reason trail.";}
+ else if(attempts>=3){followDone=true;fb.innerHTML='<span class="alert">⚠ 3 unsuccessful follow-ups — alert the teacher. Do not keep repeating an AI judgment.</span>';}
+ else fb.textContent="✗ Not yet. Attempts used: "+attempts+" / 3 — try again, or generate a new follow-up.";
+}
+function ferry(btn,ok){document.querySelectorAll(".opt").forEach(b=>{if(b.parentElement===btn.parentElement)b.classList.remove("right","wrong")});
+ btn.classList.add(ok?"right":"wrong");
+ document.getElementById("ferryFb").textContent=ok?"✓ Correct evidence — the clue a teacher needs, not just the total.":"✗ Right answer, wrong evidence — exactly what a total hides.";}
+const STARS=[["Evidence in text",52,22,30,20],["Competing times",58,68,38,14],["Named adults",45,45,62,16],["Message purpose",64,82,66,15],["Dates & deadlines",71,30,72,18],["Key details",88,55,25,22],["Vocabulary",79,75,42,13]];
+document.getElementById("stars").innerHTML=STARS.map((s,i)=>`<button class="star ${s[1]<60?"weak":""}" style="left:${s[2]}%;top:${s[3]}%" onclick="star(${i})"><i style="width:${s[4]}px;height:${s[4]}px"></i><small>${s[0]}</small></button>`).join("");
+function star(i){const s=STARS[i];document.getElementById("starFb").textContent=s[0]+": "+s[1]+"% of class"+(s[1]<60?" — below 60%, highlighted: teach this again.":" — secure, no reteach needed.");}
+const MK=[["3 + 4 = ?",[6,7,8],7],["9 − 5 = ?",[3,4,5],4],["2 × 6 = ?",[10,12,14],12],["15 ÷ 3 = ?",[4,5,6],5],["7 + 8 = ?",[14,15,16],15]];
+let mkIdx=0,mkTurns=0;
+function renderMK(){
+ if(mkIdx>=MK.length){document.getElementById("mkQ").textContent="🎉 Miaomiao wakes up! All gears turned.";document.getElementById("mkOpts").innerHTML="";document.getElementById("mia").textContent="😀";return;}
+ const q=MK[mkIdx];document.getElementById("mkQ").textContent="Gear "+(mkIdx+1)+"/"+MK.length+": "+q[0];
+ document.getElementById("mkOpts").innerHTML=q[1].map(o=>`<button class="opt" onclick="mkAnswer(this,${o===q[2]})">${o}</button>`).join("");
+ document.getElementById("mkBar").style.width=(mkTurns/MK.length*100)+"%";
+}
+function mkAnswer(btn,ok){
+ if(ok){btn.classList.add("right");mkTurns++;mkIdx++;document.getElementById("gear").style.transform="rotate("+(mkTurns*72)+"deg)";
+  document.getElementById("mkFb").textContent="✓ Gear turns! ("+mkTurns+"/"+MK.length+")";setTimeout(renderMK,450);}
+ else{btn.classList.add("wrong");document.getElementById("mkFb").textContent="✗ Gear stuck — try again. Fixed practice, not scored.";}
+}
+function resetMK(){mkIdx=0;mkTurns=0;document.getElementById("mia").textContent="😴";document.getElementById("gear").style.transform="rotate(0deg)";document.getElementById("mkFb").textContent="";renderMK()}
+render();renderMK();
+</script></body></html>
